@@ -1,0 +1,17 @@
+# 機密：放 SEC_USER_AGENT，不上傳
+.env
+
+# 原始資料不上傳，但保留資料夾
+data/raw/*
+!data/raw/.gitkeep
+
+# Python 虛擬環境與快取
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+
+# macOS 系統檔
+.DS_Store
+
+# 課程指引：只留本機，不放進 repo（請向授課教師取得）
+docs/guidelines.pdf
