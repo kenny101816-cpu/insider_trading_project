@@ -14,3 +14,5 @@
 | T10 | 截面 t 檢定 9 組平均 CAR 與 t 值，R t.test vs Python scipy；容差 1e-8 | 平均差 3.5e-18，t 值差 7.1e-15 | 通過 | — |
 | T11 | bootstrap 可重現性：種子 20261212、B = 1000，同一程式執行兩次；預期結果完全相同 | 兩次 CAR60 信賴區間完全相同 | 通過 | — |
 | T12 | 申報日起點不得早於交易日起點；預期 0 個衝突 | 第一次 3 個衝突 | 失敗 → 查明原因後修正規則（見 D06） | D06 |
+| T13 | merge-check 正常案例：2024Q1 NONDERIV_TRANS × SUBMISSION，鍵 ACCESSION_NUMBER；預期合併後列數 = 左表列數 111,404（容差 0），無 FAIL | 合併前後皆 111,404 列，結果 WARN（658 列代號為 N/A、NA 等像缺值的文字），結束碼 0 | 通過 | 代號 WARN 待決定處理方式；報告 outputs/skill_runs/20261212_212214_merge_check.md |
+| T14 | merge-check 異常案例：tests/fixtures/trans_bad.csv × sub_bad.csv（右表 A2 重複）；預期回報 FAIL、列出 A2、結束碼 1 | FAIL，列出 A2（1 個鍵、2 列），結束碼 1；另有 WARN（2 列代號 NA） | 通過 | 發現限制：FAIL 後就停止，左表 A3 對不到右表未被回報；已註明於 SKILL.md「已知限制」；報告 outputs/skill_runs/20261212_212334_merge_check.md |

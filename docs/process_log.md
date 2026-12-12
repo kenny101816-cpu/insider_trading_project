@@ -30,3 +30,5 @@
 | 2026-12-12 | Code | R/01_crosscheck.R：R 獨立重算日曆時間 alpha 與截面 t 檢定，並做 CAR60 bootstrap 95% 信賴區間（種子 20261212、B = 1000） | — |
 | 2026-12-12 | Code | 04_car.ipynb 延伸分析：改以申報日隔天為起點計算 CAR，並建立申報日跟單的日曆時間投資組合 | 申報可能在收盤後公開，所以從隔天起算 |
 | 2026-12-12 | Test | 申報日 CAR5/20/60 = 1.10%/1.66%/3.14%（交易日為 1.38%/1.90%/3.43%）皆顯著；跟單策略 FF3 年化 alpha 7.87%（t = 4.37），交易日起算為 9.16%；晚報組申報日 CAR 反而較高 | 結論：散戶看申報再跟單仍有超額報酬，約少 1.3 個百分點；未扣交易成本列入限制；晚報組現象僅作觀察 |
+| 2026-12-12 | Review | 用 merge-check skill 檢查 2024Q1 NONDERIV_TRANS × SUBMISSION（鍵 ACCESSION_NUMBER）：右表鍵值唯一，合併前後皆 111,404 列；WARN：SUBMISSION 的 ISSUERTRADINGSYMBOL 有 658 列為 N/A、NA、NAN、NONE、None 等文字，pandas 預設讀檔會誤判成 NaN（報告：outputs/skill_runs/20261212_212214_merge_check.md） | 合併本身可行；代號誤判問題尚待決定處理方式（考慮讀檔加 keep_default_na=False，再查這 658 列是否為真實代號） |
+| 2026-12-12 | Test | merge-check 驗證：正常案例 2024Q1 合併後 111,404 列（T13 通過）；異常案例 tests/fixtures 右表 A2 重複，回報 FAIL 並以結束碼 1 停止（T14 通過）；發現 FAIL 後腳本不再檢查找不到對應的鍵（左表 A3 未被回報） | 不修改腳本，先在 SKILL.md 新增「已知限制」註明；修掉 FAIL 後須重跑才能看到完整檢查結果 |

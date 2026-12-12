@@ -85,7 +85,9 @@ insider_trading_project/
 
 ## 目前進度
 
-- 2026-11-26：提案已完成（`docs/proposal.md`），尚未交給老師
-- 2026-11-26：在舊資料夾的筆記本測試過 2024Q1：111,404 筆交易，代碼 P 有 5,954 筆；合併申報表前後筆數一致（T01 通過）
-- 已發生的除錯 #1：headers 欄位名稱被改成中文名字，出現 UnicodeEncodeError；HTTP 標頭只接受 ASCII，欄位名稱必須是 User-Agent
-- 下一步：在新專案資料夾建立環境，把下載與清理寫成 `src/` 裡的程式（第 2 步：只留原始 Form 4、轉換日期與數字、計算申報延遲、合併成「公司 × 交易日」事件）
+- 2026-11-26：提案已完成（`docs/proposal.md`）；交給老師與否待更新
+- 2026-12-12：改用 ASUS Windows 電腦（專案在 claude-projects，.venv 為 Python 3.12.10）
+- 2026-12-12：主流程已在 notebooks/01–04 完成：下載 40 季 → 152,380 個事件 → 股價覆蓋率 59.5% → 77,834 個事件算出 CAR；截面 t 檢定、日曆時間 FF3 + Newey-West、R 交叉檢核與 bootstrap、申報日延伸分析都做完（T01–T12；除錯到 D06）
+- 2026-12-12：新增 merge-check skill（`.claude/skills/merge-check/`），正常與異常案例驗證 T13、T14 通過；已知限制：FAIL 後不再回報找不到對應的鍵（已寫進 SKILL.md）
+- 待決定：2024Q1 申報表有 658 列代號是 N/A、NA、NAN、NONE、None 等文字。01_download 與 02_events 用 `read_csv(dtype=str)` 預設讀檔，這些代號可能已被當成缺值，並在「有代號」篩選時被排除；影響多少個事件還沒算
+- 下一步：(1) 算出上述代號誤判影響的事件數，決定要不要加 `keep_default_na=False` 重跑；(2) 研究報告、圖表與 README；12/18 團體成果定稿
