@@ -13,3 +13,4 @@
 | T09 | 日曆時間投資組合 alpha 與 NW t 值，R（sandwich, lag 8）vs Python（statsmodels HAC, maxlags 8）；容差 1e-8 | alpha 差 4.0e-16，t 值差 6.0e-12（修正 D05 後） | 通過 | D05 |
 | T10 | 截面 t 檢定 9 組平均 CAR 與 t 值，R t.test vs Python scipy；容差 1e-8 | 平均差 3.5e-18，t 值差 7.1e-15 | 通過 | — |
 | T11 | bootstrap 可重現性：種子 20261212、B = 1000，同一程式執行兩次；預期結果完全相同 | 兩次 CAR60 信賴區間完全相同 | 通過 | — |
+| T12 | 申報日起點不得早於交易日起點；預期 0 個衝突 | 第一次 3 個衝突 | 失敗 → 查明原因後修正規則（見 D06） | D06 |
