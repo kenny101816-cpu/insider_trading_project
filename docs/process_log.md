@@ -15,3 +15,6 @@
 | 2026-12-12 | Plan | 改用 ASUS Windows 電腦，從 GitHub clone 專案到 claude-projects（避開 OneDrive 同步），重建 .venv（Python 3.12.10，MacBook 為 3.13.5），requirements.txt 安裝成功 | 決定用這台電腦繼續做 |
 | 2026-12-12 | Code | notebooks/01_download.ipynb：下載 2015q1–2024q4 共 40 季 SEC Form 3/4/5 資料，SHA-256 記入 docs/data_snapshot.csv；挑出代碼 P 共 338,781 筆，存成 data/processed/buys_raw.csv | — |
 | 2026-12-12 | Review | 發現文件類型除 4、4/A 外還有 Form 5（6,776 筆）與 5/A（195 筆）；Form 5 為年度補報，申報日可能晚數月 | 待決定 |
+| 2026-12-12 | Review | 決定只留 Form 4，排除 4/A（更正版，會重複計算）、Form 5 與 5/A（年度補報，申報日可能晚數月，會扭曲申報日延伸分析） | 同意，只留 Form 4 |
+| 2026-12-12 | Code | notebooks/02_events.ipynb：轉換日期與數字，依期間、股數價格 > 0、有代號、申報日不早於交易日篩選，306,916 筆交易合併成 152,380 個「公司 CIK × 交易日」事件；篩選表存 outputs/sample_selection.csv | 用 CIK 分組（永久編號，代號會變）；申報日取同日最早一份 |
+| 2026-12-12 | Review | 申報延遲中位數 2 天、11.5% 超過 4 天、最大 3,627 天 | 主分析用交易日不受影響；極端晚報留待申報日延伸分析再處理 |
