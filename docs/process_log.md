@@ -32,3 +32,4 @@
 | 2026-12-12 | Test | 申報日 CAR5/20/60 = 1.10%/1.66%/3.14%（交易日為 1.38%/1.90%/3.43%）皆顯著；跟單策略 FF3 年化 alpha 7.87%（t = 4.37），交易日起算為 9.16%；晚報組申報日 CAR 反而較高 | 結論：散戶看申報再跟單仍有超額報酬，約少 1.3 個百分點；未扣交易成本列入限制；晚報組現象僅作觀察 |
 | 2026-12-12 | Review | 用 merge-check skill 檢查 2024Q1 NONDERIV_TRANS × SUBMISSION（鍵 ACCESSION_NUMBER）：右表鍵值唯一，合併前後皆 111,404 列；WARN：SUBMISSION 的 ISSUERTRADINGSYMBOL 有 658 列為 N/A、NA、NAN、NONE、None 等文字，pandas 預設讀檔會誤判成 NaN（報告：outputs/skill_runs/20261212_212214_merge_check.md） | 合併本身可行；代號誤判問題尚待決定處理方式（考慮讀檔加 keep_default_na=False，再查這 658 列是否為真實代號） |
 | 2026-12-12 | Test | merge-check 驗證：正常案例 2024Q1 合併後 111,404 列（T13 通過）；異常案例 tests/fixtures 右表 A2 重複，回報 FAIL 並以結束碼 1 停止（T14 通過）；發現 FAIL 後腳本不再檢查找不到對應的鍵（左表 A3 未被回報） | 不修改腳本，先在 SKILL.md 新增「已知限制」註明；修掉 FAIL 後須重跑才能看到完整檢查結果 |
+| 2026-12-13 | Review | 05_check_na.ipynb：以 keep_default_na=False 重讀 40 季，量化代號被誤判為缺值的影響：共 2,870 個事件，其中 NONE 2,089、N/A 715 為非上市公司（排除正確），NA 101、NAN 12 可能為真實代號（最多 113 個事件，占 0.07%） | 影響可忽略，不重跑主流程，列入研究限制 |
