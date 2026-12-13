@@ -296,7 +296,7 @@ French Data Library ─04_car→ ff3_daily.csv ───────────
 | --- | --- | --- |
 | 申報日延伸分析的程式不在 repo | `filing_car.csv`、`calendar_portfolio_filing.csv` | 需要找回程式並 commit，否則無法重現這兩個檔 |
 | 05、06 筆記本是空檔 | `notebooks/05_check_na.ipynb`、`06_figures.ipynb` | 兩個檔案大小都是 0 位元組，commit 時就是空的；README 的完整重跑步驟 6、7 目前無法執行 |
-| 股價異常值 | `prices.csv` 的 `CLOSE` | 4,863 列 ≤ 0、41,060 列 > 10⁶ 美元，原因不明 |
-| 規模代理變數為負 | `events_final.csv` 的 `DVOL` | 3 個事件 < 0，來自負的收盤價 |
+| 股價異常值 | `prices.csv` 的 `CLOSE` | 4,863 列 ≤ 0、41,060 列 > 10⁶ 美元，原因不明。處理：影響可忽略，列入報告資料品質與研究限制，不重跑（2026-12-13） |
+| 規模代理變數為負 | `events_final.csv` 的 `DVOL` | 3 個事件 < 0，來自負的收盤價。處理：影響可忽略，列入報告資料品質與研究限制，不重跑（2026-12-13） |
 | 買進金額極端值 | `events_final.csv` 的 `VALUE` | 32 個事件 > 10¹⁰ 美元 |
 | 成交量是否經分割調整 | `prices.csv` 的 `VOLUME` | 未確認 yfinance 的處理方式 |
