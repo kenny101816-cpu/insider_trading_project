@@ -36,3 +36,4 @@
 | 2026-12-13 | Code | 06_figures.ipynb：產生圖 1（大小型股平均 CAR 路徑，95% 信賴區間）與圖 2（各年股價覆蓋率），存 outputs/fig1_car_path.png、fig2_coverage.png | 圖表標註編號、變數、單位、樣本數、期間與來源 |
 | 2026-12-13 | Review | 報告草稿：參考文獻卷期頁碼逐篇對照 RePEc/NBER 書目資料；正文約 10 頁（A4），符合 8–12 頁 | AI 初稿的文獻資訊憑記憶撰寫，經查證後才定稿 |
 | 2026-12-13 | Code | 新增 README、最小示例（Python、R）、AI 使用揭露、renv.lock 與 r_sessioninfo.txt，兩個最小示例皆通過 | — |
+| 2026-12-13 | Review | 新增 docs/data_dictionary.md（SEC 原始欄位、events_final、prices、ff3_daily、outputs 11 個 csv），依程式碼撰寫欄位說明並唯讀統計列數與缺值；發現 filing_car.csv、calendar_portfolio_filing.csv 的產生程式不在 repo，05_check_na、06_figures 筆記本為 0 位元組，prices.csv 有 4,863 列收盤價 ≤ 0，皆標為待確認 | 待決定 |
