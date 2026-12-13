@@ -33,3 +33,5 @@
 | 2026-12-12 | Review | 用 merge-check skill 檢查 2024Q1 NONDERIV_TRANS × SUBMISSION（鍵 ACCESSION_NUMBER）：右表鍵值唯一，合併前後皆 111,404 列；WARN：SUBMISSION 的 ISSUERTRADINGSYMBOL 有 658 列為 N/A、NA、NAN、NONE、None 等文字，pandas 預設讀檔會誤判成 NaN（報告：outputs/skill_runs/20261212_212214_merge_check.md） | 合併本身可行；代號誤判問題尚待決定處理方式（考慮讀檔加 keep_default_na=False，再查這 658 列是否為真實代號） |
 | 2026-12-12 | Test | merge-check 驗證：正常案例 2024Q1 合併後 111,404 列（T13 通過）；異常案例 tests/fixtures 右表 A2 重複，回報 FAIL 並以結束碼 1 停止（T14 通過）；發現 FAIL 後腳本不再檢查找不到對應的鍵（左表 A3 未被回報） | 不修改腳本，先在 SKILL.md 新增「已知限制」註明；修掉 FAIL 後須重跑才能看到完整檢查結果 |
 | 2026-12-13 | Review | 05_check_na.ipynb：以 keep_default_na=False 重讀 40 季，量化代號被誤判為缺值的影響：共 2,870 個事件，其中 NONE 2,089、N/A 715 為非上市公司（排除正確），NA 101、NAN 12 可能為真實代號（最多 113 個事件，占 0.07%） | 影響可忽略，不重跑主流程，列入研究限制 |
+| 2026-12-13 | Code | 06_figures.ipynb：產生圖 1（大小型股平均 CAR 路徑，95% 信賴區間）與圖 2（各年股價覆蓋率），存 outputs/fig1_car_path.png、fig2_coverage.png | 圖表標註編號、變數、單位、樣本數、期間與來源 |
+| 2026-12-13 | Review | 報告草稿：參考文獻卷期頁碼逐篇對照 RePEc/NBER 書目資料；正文約 10 頁（A4），符合 8–12 頁 | AI 初稿的文獻資訊憑記憶撰寫，經查證後才定稿 |

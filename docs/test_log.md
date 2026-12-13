@@ -16,3 +16,5 @@
 | T12 | 申報日起點不得早於交易日起點；預期 0 個衝突 | 第一次 3 個衝突 | 失敗 → 查明原因後修正規則（見 D06） | D06 |
 | T13 | merge-check 正常案例：2024Q1 NONDERIV_TRANS × SUBMISSION，鍵 ACCESSION_NUMBER；預期合併後列數 = 左表列數 111,404（容差 0），無 FAIL | 合併前後皆 111,404 列，結果 WARN（658 列代號為 N/A、NA 等像缺值的文字），結束碼 0 | 通過 | 代號 WARN 待決定處理方式；報告 outputs/skill_runs/20261212_212214_merge_check.md |
 | T14 | merge-check 異常案例：tests/fixtures/trans_bad.csv × sub_bad.csv（右表 A2 重複）；預期回報 FAIL、列出 A2、結束碼 1 | FAIL，列出 A2（1 個鍵、2 列），結束碼 1；另有 WARN（2 列代號 NA） | 通過 | 發現限制：FAIL 後就停止，左表 A3 對不到右表未被回報；已註明於 SKILL.md「已知限制」；報告 outputs/skill_runs/20261212_212334_merge_check.md |
+| T15 | 06_figures.ipynb：圖 1 第 60 天累積值 vs 事件表 CAR60；容差 1e-8 | 最大差距 1.4e-12 | 通過 | — |
+| T16 | 圖 1 第 60 天縮尾後平均 vs 表 4 平均 CAR60（0.0343） | 0.0343 | 通過 | — |
