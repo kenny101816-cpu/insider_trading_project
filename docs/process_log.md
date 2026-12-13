@@ -35,3 +35,4 @@
 | 2026-12-13 | Review | 05_check_na.ipynb：以 keep_default_na=False 重讀 40 季，量化代號被誤判為缺值的影響：共 2,870 個事件，其中 NONE 2,089、N/A 715 為非上市公司（排除正確），NA 101、NAN 12 可能為真實代號（最多 113 個事件，占 0.07%） | 影響可忽略，不重跑主流程，列入研究限制 |
 | 2026-12-13 | Code | 06_figures.ipynb：產生圖 1（大小型股平均 CAR 路徑，95% 信賴區間）與圖 2（各年股價覆蓋率），存 outputs/fig1_car_path.png、fig2_coverage.png | 圖表標註編號、變數、單位、樣本數、期間與來源 |
 | 2026-12-13 | Review | 報告草稿：參考文獻卷期頁碼逐篇對照 RePEc/NBER 書目資料；正文約 10 頁（A4），符合 8–12 頁 | AI 初稿的文獻資訊憑記憶撰寫，經查證後才定稿 |
+| 2026-12-13 | Code | 新增 README、最小示例（Python、R）、AI 使用揭露、renv.lock 與 r_sessioninfo.txt，兩個最小示例皆通過 | — |
