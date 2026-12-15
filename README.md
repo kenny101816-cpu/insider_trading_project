@@ -15,7 +15,7 @@
 | 成員 | 負責 |
 | --- | --- |
 | 劉宥寬 | 資料下載與清理、CAR 與日曆時間分析、R 交叉檢核、merge-check skill、書面報告、成果網站 |
-| 組員 B（姓名待填） | 簡報、影片、獨立重跑 |
+| 徐驊諺 | 簡報製作、影片製作、獨立重跑與結果驗證 |
 
 ## 示範入口
 
@@ -112,7 +112,7 @@
 
 | 測試者 | 日期 | 環境 | 版本（commit） | 指令 | 結果 | 修正 |
 | --- | --- | --- | --- | --- | --- | --- |
-| （待填） |  |  |  |  |  |  |
+| 徐驊諺 | 2026-12-16 | Windows 11 家用版 (10.0.26300)；Python 3.13.2；R 4.5.1；Rtools45 | `f0f931183c2aae3303e379b2eb175be59174748c` | `.\.venv\Scripts\python.exe src/minimal_example.py`；`& "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" R/00_minimal_alpha.R` | Python 通過：交易 111404 筆、代碼 P 5954 筆、合併後 5954 筆；R 通過：日 alpha = 0.0003635839，t = 5.308821 | 初次 GitHub 授權未完成，重新 clone 成功；虛擬環境建立位置錯誤，改至專案根目錄；Rscript 無法辨識，改用完整路徑；R 套件還原失敗（make not found），安裝 Rtools45 後重新執行 renv::restore(prompt=FALSE)，確認套件庫已同步。R 版本與 lockfile 不同，部分套件有編譯版本警告及未使用套件警告，但兩項最小示例均通過。使用 ChatGPT 協助指令說明及除錯，由徐驊諺實際操作與驗證。 |
 
 ## 版本
 
