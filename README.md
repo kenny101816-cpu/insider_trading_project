@@ -116,4 +116,4 @@
 
 ## 版本
 
-最終版本標籤：`final-v1.0`（commit SHA 於建立後填入）
+最終版本標籤：`final-v1.0`（指向含本 README 的定稿 commit；以 `git checkout final-v1.0` 取得，對應的 SHA 可用 `git rev-list -n 1 final-v1.0` 查詢）
